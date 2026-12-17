@@ -1,0 +1,552 @@
+{
+  "run_at": "2026-12-17T16:48:56.760115+08:00",
+  "requests": 68,
+  "failed": 14,
+  "items": 4,
+  "detail": [
+    {
+      "category": "原材料与配方",
+      "query": "heat shrink tubing material",
+      "engine": "Google News",
+      "fetched": 3,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "原材料与配方",
+      "query": "heat shrink tubing material",
+      "engine": "Bing News",
+      "fetched": 3,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "原材料与配方",
+      "query": "heat shrink halogen-free flame retardant",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "原材料与配方",
+      "query": "heat shrink halogen-free flame retardant",
+      "engine": "Bing News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "原材料与配方",
+      "query": "heat shrink hot melt adhesive",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "原材料与配方",
+      "query": "heat shrink hot melt adhesive",
+      "engine": "Bing News",
+      "fetched": 4,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "原材料与配方",
+      "query": "热缩管 材料",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "category": "原材料与配方",
+      "query": "热缩管 材料",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "原材料与配方",
+      "query": "热缩管 无卤阻燃",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "原材料与配方",
+      "query": "热缩管 无卤阻燃",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "heat shrink tubing electron beam crosslinking",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "heat shrink tubing electron beam crosslinking",
+      "engine": "Bing News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "irradiation crosslinked polyolefin tubing",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "irradiation crosslinked polyolefin tubing",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "热缩管 辐照交联",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "热缩管 辐照交联",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "热缩管 挤出 扩张 工艺",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "交联与成型工艺",
+      "query": "热缩管 挤出 扩张 工艺",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "性能评价与失效分析",
+      "query": "heat shrink tubing dielectric strength test",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "性能评价与失效分析",
+      "query": "heat shrink tubing dielectric strength test",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "性能评价与失效分析",
+      "query": "heat shrink tubing failure aging",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "性能评价与失效分析",
+      "query": "heat shrink tubing failure aging",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "性能评价与失效分析",
+      "query": "热缩管 老化 测试",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "性能评价与失效分析",
+      "query": "热缩管 老化 测试",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "应用端需求",
+      "query": "heat shrink tubing electric vehicle battery",
+      "engine": "Google News",
+      "fetched": 1,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "heat shrink tubing electric vehicle battery",
+      "engine": "Bing News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "busbar insulation heat shrink",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "busbar insulation heat shrink",
+      "engine": "Bing News",
+      "fetched": 1,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "medical heat shrink tubing FEP PTFE",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "medical heat shrink tubing FEP PTFE",
+      "engine": "Bing News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "热缩管 新能源汽车",
+      "engine": "Google News",
+      "fetched": 1,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "热缩管 新能源汽车",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "应用端需求",
+      "query": "热缩管 储能",
+      "engine": "Google News",
+      "fetched": 1,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "应用端需求",
+      "query": "热缩管 储能",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "标准与法规",
+      "query": "UL 224 heat shrink",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "UL 224 heat shrink",
+      "engine": "Bing News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "PFAS restriction fluoropolymer",
+      "engine": "Google News",
+      "fetched": 3,
+      "kept": 3,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "PFAS restriction fluoropolymer",
+      "engine": "Bing News",
+      "fetched": 11,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "REACH SVHC candidate list update",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "REACH SVHC candidate list update",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "热缩管 标准",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "热缩管 标准",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "标准与法规",
+      "query": "PFAS 限制 含氟聚合物",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "标准与法规",
+      "query": "PFAS 限制 含氟聚合物",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "TE Connectivity heat shrink",
+      "engine": "Google News",
+      "fetched": 4,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "TE Connectivity heat shrink",
+      "engine": "Bing News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "3M heat shrink tubing",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "3M heat shrink tubing",
+      "engine": "Bing News",
+      "fetched": 3,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "Sumitomo Electric heat shrink",
+      "engine": "Google News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "Sumitomo Electric heat shrink",
+      "engine": "Bing News",
+      "fetched": 3,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "HellermannTyton heat shrink",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "HellermannTyton heat shrink",
+      "engine": "Bing News",
+      "fetched": 1,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "Zeus heat shrink tubing",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "Zeus heat shrink tubing",
+      "engine": "Bing News",
+      "fetched": 5,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "heat shrink tubing patent",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "heat shrink tubing patent",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "长园 热缩",
+      "engine": "Google News",
+      "fetched": 1,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "长园 热缩",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "沃尔核材 热缩",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "沃尔核材 热缩",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "热缩管 专利",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "竞争对手与专利",
+      "query": "热缩管 专利",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    },
+    {
+      "category": "可持续与前沿技术",
+      "query": "heat shrink tubing sustainable recyclable",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "可持续与前沿技术",
+      "query": "heat shrink tubing sustainable recyclable",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "可持续与前沿技术",
+      "query": "shape memory polymer tubing",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "可持续与前沿技术",
+      "query": "shape memory polymer tubing",
+      "engine": "Bing News",
+      "fetched": 2,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "可持续与前沿技术",
+      "query": "热缩管 新型",
+      "engine": "Google News",
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "category": "可持续与前沿技术",
+      "query": "热缩管 新型",
+      "engine": "Bing News",
+      "fetched": 0,
+      "kept": 0,
+      "error": "ParseError: syntax error: line 1, column 0"
+    }
+  ]
+}
