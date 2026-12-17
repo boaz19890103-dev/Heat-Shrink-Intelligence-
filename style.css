@@ -1,0 +1,18 @@
+:root{--bg:#f6f7f9;--card:#fff;--text:#1f2933;--muted:#5f6b7a;--line:#e2e6eb;--brand:#c2410c;--link:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--text:#e6e9ee;--muted:#9aa5b1;--line:#2e343d;--brand:#fb923c;--link:#93c5fd}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:3px solid var(--brand);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;font-size:18px}nav a{margin-left:6px;padding:6px 14px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:600}
+nav a.on,nav a:hover{background:var(--brand);color:#fff}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 32px;margin:24px 0}
+h1{font-size:26px;margin-top:0}h2{font-size:21px;border-left:4px solid var(--brand);padding-left:10px;margin-top:36px}
+h3{font-size:17px;margin:22px 0 6px}a{color:var(--link)}
+blockquote{margin:0 0 16px;padding:10px 14px;background:var(--bg);border-left:4px solid var(--line);color:var(--muted);font-size:14px}
+ul,ol{padding-left:22px}li.sub{margin-left:20px}hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--bg)}
+em{color:var(--muted);font-size:14px}code{background:var(--bg);padding:1px 5px;border-radius:4px}
+footer{color:var(--muted);font-size:13px;padding-bottom:30px;text-align:center}
+@media (max-width:600px){article{padding:18px}}

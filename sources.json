@@ -1,0 +1,81 @@
+{
+  "lookback_days": 7,
+  "max_items_per_category": 12,
+  "engines": ["google", "bing"],
+  "core_terms": ["heat shrink", "heat-shrink", "heatshrink", "heat shrinkable", "heat-shrinkable", "shrink tubing", "shrink tube", "shrink sleeve", "热缩", "热收缩"],
+  "exclude_terms": ["shrink film", "shrink wrap", "收缩膜", "股价", "涨停", "跌停", "龙虎榜", "资金流向", "融资融券", "stock price", "shares rose", "shares fell"],
+  "high_terms": ["electric vehicle", " ev ", "battery", "high voltage", "high-voltage", "energy storage", "busbar", "pfas", "reach", "svhc", "launch", "introduces", "unveil", "new product", "acquisition", "expansion", "新能源", "电池", "储能", "高压", "母排", "发布", "推出", "新品", "扩产", "收购", "限制"],
+  "medium_terms": ["patent", "flame retardant", "halogen-free", "halogen free", "crosslink", "cross-link", "irradiat", "electron beam", "fluoropolymer", "ptfe", "fep", "medical", "standard", "专利", "阻燃", "无卤", "交联", "辐照", "氟", "医疗", "标准", "配方"],
+  "categories": [
+    {"id": "materials", "name": "原材料与配方",
+     "hint": "评估相关树脂/阻燃剂/助剂对现有配方的替代可能，关注 LOI、拉伸性能、热老化保持率与加工性的平衡。",
+     "action_type": "材料评估",
+     "queries": [
+       {"q": "heat shrink tubing material", "lang": "en", "require_core": true},
+       {"q": "heat shrink halogen-free flame retardant", "lang": "en", "require_core": true},
+       {"q": "heat shrink hot melt adhesive", "lang": "en", "require_core": true},
+       {"q": "热缩管 材料", "lang": "zh", "require_core": true},
+       {"q": "热缩管 无卤阻燃", "lang": "zh", "require_core": true}
+     ]},
+    {"id": "process", "name": "交联与成型工艺",
+     "hint": "对照现有交联方式与扩张工艺，评估交联度、回缩率、纵向收缩率与壁厚均匀性的改进空间。",
+     "action_type": "文献调研",
+     "queries": [
+       {"q": "heat shrink tubing electron beam crosslinking", "lang": "en", "require_core": true},
+       {"q": "irradiation crosslinked polyolefin tubing", "lang": "en", "require_core": false},
+       {"q": "热缩管 辐照交联", "lang": "zh", "require_core": true},
+       {"q": "热缩管 挤出 扩张 工艺", "lang": "zh", "require_core": true}
+     ]},
+    {"id": "performance", "name": "性能评价与失效分析",
+     "hint": "核对现有测试矩阵是否覆盖相关工况（介电强度、热老化、耐冷却液/耐油、低温、ESC），必要时补充验证。",
+     "action_type": "测试验证",
+     "queries": [
+       {"q": "heat shrink tubing dielectric strength test", "lang": "en", "require_core": true},
+       {"q": "heat shrink tubing failure aging", "lang": "en", "require_core": true},
+       {"q": "热缩管 老化 测试", "lang": "zh", "require_core": true}
+     ]},
+    {"id": "applications", "name": "应用端需求",
+     "hint": "梳理该应用对耐压、阻燃、耐温、壁厚与尺寸的要求，与现有产品规格对比找出差距。",
+     "action_type": "客户沟通",
+     "queries": [
+       {"q": "heat shrink tubing electric vehicle battery", "lang": "en", "require_core": true},
+       {"q": "busbar insulation heat shrink", "lang": "en", "require_core": true},
+       {"q": "medical heat shrink tubing FEP PTFE", "lang": "en", "require_core": true},
+       {"q": "热缩管 新能源汽车", "lang": "zh", "require_core": true},
+       {"q": "热缩管 储能", "lang": "zh", "require_core": true}
+     ]},
+    {"id": "regulations", "name": "标准与法规",
+     "hint": "核查现有配方与原料是否受影响（如 SVHC、PFAS、卤素），评估合规替代与认证计划。",
+     "action_type": "合规核查",
+     "queries": [
+       {"q": "UL 224 heat shrink", "lang": "en", "require_core": true},
+       {"q": "PFAS restriction fluoropolymer", "lang": "en", "require_core": false},
+       {"q": "REACH SVHC candidate list update", "lang": "en", "require_core": false},
+       {"q": "热缩管 标准", "lang": "zh", "require_core": true},
+       {"q": "PFAS 限制 含氟聚合物", "lang": "zh", "require_core": false}
+     ]},
+    {"id": "competitors", "name": "竞争对手与专利",
+     "hint": "对比竞品宣称性能与自有产品数据；涉及专利的，安排检索权利要求以识别技术空白与 FTO 风险。",
+     "action_type": "专利检索",
+     "queries": [
+       {"q": "TE Connectivity heat shrink", "lang": "en", "require_core": true},
+       {"q": "3M heat shrink tubing", "lang": "en", "require_core": true},
+       {"q": "Sumitomo Electric heat shrink", "lang": "en", "require_core": true},
+       {"q": "HellermannTyton heat shrink", "lang": "en", "require_core": true},
+       {"q": "Zeus heat shrink tubing", "lang": "en", "require_core": true},
+       {"q": "heat shrink tubing patent", "lang": "en", "require_core": true},
+       {"q": "长园 热缩", "lang": "zh", "require_core": true},
+       {"q": "沃尔核材 热缩", "lang": "zh", "require_core": true},
+       {"q": "热缩管 专利", "lang": "zh", "require_core": true}
+     ]},
+    {"id": "frontier", "name": "可持续与前沿技术",
+     "hint": "判断技术成熟度与量产可行性，可列入技术预研清单或文献跟踪。",
+     "action_type": "文献调研",
+     "queries": [
+       {"q": "heat shrink tubing sustainable recyclable", "lang": "en", "require_core": true},
+       {"q": "shape memory polymer tubing", "lang": "en", "require_core": false},
+       {"q": "热缩管 新型", "lang": "zh", "require_core": true}
+     ]}
+  ],
+  "extra_rss": []
+}
