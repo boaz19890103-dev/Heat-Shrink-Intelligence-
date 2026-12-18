@@ -24,8 +24,7 @@ def md_to_html(md):
     lines = md.splitlines()
     out, i = [], 0
     while i < len(lines):
-        line = lines[i].rstrip()
-        s = line.strip()
+        s = lines[i].strip()
         if not s:
             i += 1
             continue
@@ -59,8 +58,7 @@ def md_to_html(md):
                 out.append(f'<div class="table-wrap"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
             continue
         if re.match(r"^([-*+]|\d+[.)])\s+", s):
-            ordered = bool(re.match(r"^\d+[.)]\s+", s))
-            tag = "ol" if ordered else "ul"
+            tag = "ol" if re.match(r"^\d+[.)]\s+", s) else "ul"
             buf = []
             while i < len(lines) and re.match(r"^\s*([-*+]|\d+[.)])\s+", lines[i]):
                 item = re.sub(r"^\s*([-*+]|\d+[.)])\s+", "", lines[i])
@@ -103,6 +101,10 @@ def load_index():
     return sorted(index, key=lambda r: r["date"], reverse=True)
 
 
+def num(v):
+    return v if isinstance(v, int) else 0
+
+
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -113,25 +115,30 @@ def main():
 
     for r in index:
         body = md_to_html((ROOT / r["file"]).read_text(encoding="utf-8"))
+        nav = '<p class="back"><a href="../archive.html">← 返回 Archive</a></p>'
         (SITE / "reports" / f"{r['date']}.html").write_text(
-            page(f"{TITLE}｜{r['date']}", f'<article>{body}</article>', "archive", "../"), encoding="utf-8")
+            page(f"{TITLE}｜{r['date']}", f'<article>{nav}{body}</article>', "archive", "../"), encoding="utf-8")
 
     if index:
-        latest = index[0]
-        body = md_to_html((ROOT / latest["file"]).read_text(encoding="utf-8"))
-        weekly = f'<article>{body}</article>'
+        weekly = f'<article>{md_to_html((ROOT / index[0]["file"]).read_text(encoding="utf-8"))}</article>'
     else:
         weekly = ('<article><h1>暂无周报</h1><p>第一期周报尚未生成。请在仓库的 <strong>Actions</strong> 页面选择 '
                   '<strong>Weekly HST R&amp;D Report</strong>，点击 <strong>Run workflow</strong> 手动运行一次。</p></article>')
     (SITE / "index.html").write_text(page(TITLE, weekly, "weekly"), encoding="utf-8")
 
     if index:
-        rows = "".join(
-            f'<tr><td><a href="reports/{r["date"]}.html">{r["date"]}</a></td><td>{html.escape(str(r.get("period", "")))}</td>'
-            f'<td>{r.get("items", "")}</td><td>{r.get("high", "")}</td><td>{html.escape(str(r.get("mode", "")))}</td></tr>'
-            for r in index)
-        archive = ('<article><h1>往期周报 Archive</h1><div class="table-wrap"><table><thead><tr><th>发布日期</th><th>覆盖周期</th>'
-                   f'<th>信息数</th><th>★★★</th><th>生成方式</th></tr></thead><tbody>{rows}</tbody></table></div></article>')
+        total = sum(num(r.get("items")) for r in index)
+        high = sum(num(r.get("high")) for r in index)
+        parts = [f'<article><h1>往期周报 Archive</h1><p class="stat">共 {len(index)} 期｜累计信息 {total} 条｜★★★ {high} 条</p>']
+        years = sorted({r["date"][:4] for r in index}, reverse=True)
+        for y in years:
+            rows = "".join(
+                f'<tr><td><a href="reports/{r["date"]}.html">{r["date"]}</a></td><td>{html.escape(str(r.get("period", "")))}</td>'
+                f'<td>{r.get("items", "")}</td><td>{r.get("high", "")}</td><td>{html.escape(str(r.get("mode", "")))}</td></tr>'
+                for r in index if r["date"].startswith(y))
+            parts.append(f'<h2>{y} 年</h2><div class="table-wrap"><table><thead><tr><th>报告日期</th><th>覆盖周期</th>'
+                         f'<th>信息数</th><th>★★★</th><th>生成方式</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        archive = "".join(parts) + "</article>"
     else:
         archive = "<article><h1>往期周报 Archive</h1><p>暂无往期周报。</p></article>"
     (SITE / "archive.html").write_text(page(f"{TITLE}｜Archive", archive, "archive"), encoding="utf-8")

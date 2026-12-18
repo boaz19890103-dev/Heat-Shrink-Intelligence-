@@ -4,6 +4,7 @@
 - 规则模式（默认）：免费采集公开新闻 RSS，按 7 大类整理、按关键词打星级。
 - AI 模式：若配置了 Azure OpenAI 的 Secrets，则把采集结果连同 prompts/weekly_report_prompt.md 发送给模型生成分析版周报；
   调用失败时自动回退到规则模式。
+历史回溯由 scripts/backfill.py 调用本文件中的函数完成。
 """
 import html
 import json
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CST = timezone(timedelta(hours=8))
 UA = "Mozilla/5.0 (compatible; HST-Weekly-Report/1.0)"
 STARS = {3: "★★★", 2: "★★", 1: "★"}
+RULE_LABEL = "规则模式（公开信息自动采集，未经 AI 分析）"
 
 
 def load_config():
@@ -29,10 +31,18 @@ def load_config():
         return json.load(f)
 
 
-def fetch(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def fetch(url, timeout=25, retries=2):
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa
+            last = e
+            if attempt < retries:
+                time.sleep(5 * (attempt + 1))
+    raise last
 
 
 def strip_html(text):
@@ -40,11 +50,15 @@ def strip_html(text):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def feed_urls(query, lang, engines, days):
+def feed_urls(query, lang, engines, days, start=None, end=None):
+    """start/end 不为空时为历史回溯：只用 Google News 的 after:/before: 日期检索（Bing 不支持按日期检索）。"""
+    loc = "hl=zh-CN&gl=CN&ceid=CN:zh-Hans" if lang == "zh" else "hl=en-US&gl=US&ceid=US:en"
+    if start and end:
+        q = urllib.parse.quote(f"{query} after:{start} before:{end}")
+        return [("Google News", f"https://news.google.com/rss/search?q={q}&{loc}")]
     urls = []
     if "google" in engines:
         q = urllib.parse.quote(f"{query} when:{days}d")
-        loc = "hl=zh-CN&gl=CN&ceid=CN:zh-Hans" if lang == "zh" else "hl=en-US&gl=US&ceid=US:en"
         urls.append(("Google News", f"https://news.google.com/rss/search?q={q}&{loc}"))
     if "bing" in engines:
         mkt = "zh-CN" if lang == "zh" else "en-US"
@@ -102,9 +116,11 @@ def score(text, cfg):
     return 1
 
 
-def collect(cfg, start, now):
+def collect(cfg, start, end, historical=False, delay=1.0):
+    """采集 [start, end] 区间的信息。historical=True 时按日期检索，且不读取 extra_rss（RSS 源通常只保留近期内容）。"""
     days = cfg.get("lookback_days", 7)
     engines = cfg.get("engines", ["google"])
+    hist = (start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")) if historical else (None, None)
     seen_keys, seen_links = set(), set()
     items, log = [], []
     total_req = failed_req = 0
@@ -112,13 +128,14 @@ def collect(cfg, start, now):
     jobs = []
     for cat in cfg["categories"]:
         for q in cat["queries"]:
-            for engine, url in feed_urls(q["q"], q.get("lang", "en"), engines, days):
+            for engine, url in feed_urls(q["q"], q.get("lang", "en"), engines, days, *hist):
                 jobs.append((cat, q, engine, url))
-    for extra in cfg.get("extra_rss", []):
+    for extra in ([] if historical else cfg.get("extra_rss", [])):
         cat = next((c for c in cfg["categories"] if c["id"] == extra.get("category")), cfg["categories"][0])
         jobs.append((cat, {"q": extra.get("name", "RSS"), "require_core": extra.get("require_core", True)},
                      extra.get("name", "RSS"), extra["url"]))
 
+    upper = end if historical else end + timedelta(days=1)
     for cat, q, engine, url in jobs:
         total_req += 1
         entry = {"category": cat["name"], "query": q["q"], "engine": engine, "fetched": 0, "kept": 0, "error": ""}
@@ -129,13 +146,14 @@ def collect(cfg, start, now):
             failed_req += 1
             entry["error"] = f"{type(e).__name__}: {e}"[:200]
             log.append(entry)
+            time.sleep(delay)
             continue
         for r in raw:
             try:
                 pub = parsedate_to_datetime(r["pub"]).astimezone(CST)
             except Exception:
                 continue
-            if pub < start or pub > now + timedelta(days=1):
+            if pub < start or pub >= upper:
                 continue
             source = r["source"] or engine
             title = clean_title(r["title"], r["source"])
@@ -157,7 +175,7 @@ def collect(cfg, start, now):
                           "summary": summary[:300], "category": cat["id"], "stars": score(text, cfg)})
             entry["kept"] += 1
         log.append(entry)
-        time.sleep(1)
+        time.sleep(delay)
 
     capped = []
     cap = cfg.get("max_items_per_category", 12)
@@ -172,11 +190,11 @@ def md_escape(text):
     return text.replace("|", "／").replace("[", "【").replace("]", "】")
 
 
-def build_rule_report(cfg, items, report_date, start_s, end_s):
+def build_rule_report(cfg, items, report_date, start_s, end_s, mode_label=RULE_LABEL):
     cats = cfg["categories"]
     high = [i for i in items if i["stars"] == 3]
     L = [f"# 热缩管行业研发情报周报｜{report_date}", "",
-         f"> 覆盖周期：{start_s} – {end_s}｜有效信息：{len(items)} 条（★★★ {len(high)} 条）｜生成方式：规则模式（公开信息自动采集，未经 AI 分析）", ""]
+         f"> 覆盖周期：{start_s} – {end_s}｜有效信息：{len(items)} 条（★★★ {len(high)} 条）｜生成方式：{mode_label}", ""]
 
     L += ["## 本周要点", ""]
     top = sorted(items, key=lambda i: (i["stars"], i["date"]), reverse=True)[:5]
@@ -266,6 +284,20 @@ def build_ai_report(cfg, items, report_date, start_s, end_s):
     return content + "\n\n---\n\n*本报告由公开信息自动采集，并经 Azure OpenAI 辅助分析生成，仅供研发参考；关键数据请以原始来源为准。*\n"
 
 
+def save_report(md, report_date, start_s, end_s, items, mode):
+    """写入 reports/<日期>.md 并更新 data/reports.json 目录。"""
+    reports_dir = ROOT / "reports"
+    reports_dir.mkdir(exist_ok=True)
+    (reports_dir / f"{report_date}.md").write_text(md, encoding="utf-8")
+    index_path = ROOT / "data" / "reports.json"
+    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
+    index = [r for r in index if r.get("date") != report_date]
+    index.append({"date": report_date, "file": f"reports/{report_date}.md", "period": f"{start_s} – {end_s}",
+                  "items": len(items), "high": sum(1 for i in items if i["stars"] == 3), "mode": mode})
+    index.sort(key=lambda r: r["date"], reverse=True)
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main():
     cfg = load_config()
     now = datetime.now(CST)
@@ -287,18 +319,7 @@ def main():
     mode = "AI 分析" if md else "规则模式"
     if not md:
         md = build_rule_report(cfg, items, report_date, start_s, end_s)
-
-    reports_dir = ROOT / "reports"
-    reports_dir.mkdir(exist_ok=True)
-    (reports_dir / f"{report_date}.md").write_text(md, encoding="utf-8")
-
-    index_path = ROOT / "data" / "reports.json"
-    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
-    index = [r for r in index if r.get("date") != report_date]
-    index.append({"date": report_date, "file": f"reports/{report_date}.md", "period": f"{start_s} – {end_s}",
-                  "items": len(items), "high": sum(1 for i in items if i["stars"] == 3), "mode": mode})
-    index.sort(key=lambda r: r["date"], reverse=True)
-    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
+    save_report(md, report_date, start_s, end_s, items, mode)
     print(f"已生成 reports/{report_date}.md（{mode}）")
 
 
