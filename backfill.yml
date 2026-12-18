@@ -1,0 +1,79 @@
+name: Backfill History Reports
+
+on:
+  workflow_dispatch:       # 只能手动运行
+    inputs:
+      weeks:
+        description: "回溯周数（1–104，52 = 最近一年）"
+        required: true
+        default: "52"
+      overwrite:
+        description: "覆盖已存在的同日期周报"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-report      # 与每周任务共用，避免同时提交
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180    # 脚本会在 150 分钟时主动停止，留出时间保存与发布
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate history reports
+        env:
+          WEEKS: ${{ inputs.weeks }}
+          OVERWRITE: ${{ inputs.overwrite }}
+        run: |
+          if [ "$OVERWRITE" = "true" ]; then FLAG="--overwrite"; else FLAG=""; fi
+          python -u scripts/backfill.py --weeks "$WEEKS" --max-minutes 150 $FLAG
+
+      - name: Commit reports to repository
+        if: success() || failure()   # 即使上一步出错，也保存已完成的周
+        env:
+          WEEKS: ${{ inputs.weeks }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add reports data
+          git diff --cached --quiet || git commit -m "Backfill history reports ($WEEKS weeks)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Build website
+        if: success() || failure()
+        run: python scripts/build_site.py
+
+      - name: Configure Pages
+        if: success() || failure()
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        if: success() || failure()
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: success() || failure()
+        id: deployment
+        uses: actions/deploy-pages@v5
